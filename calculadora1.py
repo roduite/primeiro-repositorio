@@ -1,68 +1,57 @@
-#!/bin/bash
-# Projeto: Calculadora Simples em Bash
-# DescriÃ§Ã£o: Permite realizar operaÃ§Ãµes matemÃ¡ticas bÃ¡sicas de forma interativa.
+# Projeto: Calculadora Simples em Python
+# Descrição: Permite realizar operações matemáticas básicas de forma interativa.
 
-clear
-echo "========================================="
-echo "       CALCULADORA INTERATIVA BASH       "
-echo "========================================="
-echo ""
+print("=========================================")
+print("      CALCULADORA INTERATIVA PYTHON      ")
+print("=========================================")
+print()
 
-while true; do
-    echo "Escolha uma operaÃ§Ã£o:"
-    echo "1) Soma (+)"
-    echo "2) SubtraÃ§Ã£o (-)"
-    echo "3) MultiplicaÃ§Ã£o (*)"
-    echo "4) DivisÃ£o (/)"
-    echo "5) Sair"
-    echo "-----------------------------------------"
-    read -p "OpÃ§Ã£o (1-5): " opcao
+while True:
+    print("Escolha uma operação:")
+    print("1) Soma (+)")
+    print("2) Subtração (-)")
+    print("3) Multiplicação (*)")
+    print("4) Divisão (/)")
+    print("5) Sair")
+    print("-----------------------------------------")
 
-    if [ "$opcao" -eq 5 ]; then
-        echo "Saindo... Obrigado por usar a calculadora!"
+    opcao = input("Opção (1-5): ")
+
+    if opcao == "5":
+        print("Saindo... Obrigado por usar a calculadora!")
         break
-    fi
 
-    # ValidaÃ§Ã£o de entrada para opÃ§Ãµes de 1 a 4
-    if [[ ! "$opcao" =~ ^[1-4]$ ]]; then
-        echo "OpÃ§Ã£o invÃ¡lida! Tente novamente."
-        echo "-----------------------------------------"
+    if opcao not in ["1", "2", "3", "4"]:
+        print("Opção inválida! Tente novamente.")
+        print("-----------------------------------------")
         continue
-    fi
 
-    read -p "Digite o primeiro nÃºmero: " num1
-    read -p "Digite o segundo nÃºmero: " num2
-
-    # ValidaÃ§Ã£o simples para garantir que as entradas sÃ£o nÃºmeros
-    if [[ ! "$num1" =~ ^-?[0-9]+(\.[0-9]+)?$ ]] || [[ ! "$num2" =~ ^-?[0-9]+(\.[0-9]+)?$ ]]; then
-        echo "Erro: Entrada invÃ¡lida. Por favor, insira apenas nÃºmeros."
-        echo "-----------------------------------------"
+    try:
+        num1 = float(input("Digite o primeiro número: "))
+        num2 = float(input("Digite o segundo número: "))
+    except ValueError:
+        print("Erro: Entrada inválida. Por favor, insira apenas números.")
+        print("-----------------------------------------")
         continue
-    fi
 
-    case $opcao in
-        1)
-            resultado=$(echo "$num1 + $num2" | bc -l 2>/dev/null || echo "$((num1 + num2))")
-            echo ">> Resultado: $num1 + $num2 = $resultado"
-            ;;
-        2)
-            resultado=$(echo "$num1 - $num2" | bc -l 2>/dev/null || echo "$((num1 - num2))")
-            echo ">> Resultado: $num1 - $num2 = $resultado"
-            ;;
-        3)
-            resultado=$(echo "$num1 * $num2" | bc -l 2>/dev/null || echo "$((num1 * num2))")
-            echo ">> Resultado: $num1 * $num2 = $resultado"
-            ;;
-        4)
-            # Evita divisÃ£o por zero
-            if (( $(echo "$num2 == 0" | bc -l 2>/dev/null || [ "$num2" -eq 0 ] && echo 1 || echo 0) )); then
-                echo "Erro: DivisÃ£o por zero nÃ£o Ã© permitida!"
-            else
-                resultado=$(echo "scale=2; $num1 / $num2" | bc -l 2>/dev/null || echo "$((num1 / num2))")
-                echo ">> Resultado: $num1 / $num2 = $resultado"
-            fi
-            ;;
-    esac
-    echo "-----------------------------------------"
-    echo ""
-done
+    if opcao == "1":
+        resultado = num1 + num2
+        print(f">> Resultado: {num1} + {num2} = {resultado}")
+
+    elif opcao == "2":
+        resultado = num1 - num2
+        print(f">> Resultado: {num1} - {num2} = {resultado}")
+
+    elif opcao == "3":
+        resultado = num1 * num2
+        print(f">> Resultado: {num1} * {num2} = {resultado}")
+
+    elif opcao == "4":
+        if num2 == 0:
+            print("Erro: Divisão por zero não é permitida!")
+        else:
+            resultado = num1 / num2
+            print(f">> Resultado: {num1} / {num2} = {resultado:.2f}")
+
+    print("-----------------------------------------")
+    print()
